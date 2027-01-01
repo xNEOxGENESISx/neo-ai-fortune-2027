@@ -13,6 +13,10 @@ export default {
       const card = db.cards.find(c => c.id === m[1]);
       if (!card) return Response.redirect(url.origin + '/', 302);
       const v = { ORIGIN: url.origin, ID: card.id, TITLE: card.title, JA: card.ja, RARITY: card.rarity, FORTUNE: db.rarities[card.rarity].fortune };
+      const en = url.searchParams.get('lang') === 'en';
+      Object.assign(v, en
+        ? { LANG: 'en', FORTUNE: db.rarities[card.rarity].fortuneEn, SITE: "NEO'S 2027 AI Fortune Cards", DESC: 'Tear open a pack and draw your AI fortune for 2027.', LEAD: `${card.rarity} "${card.title}" appeared!`, CTA: 'Draw yours', HOME: '/?lang=en', BY: 'Made by', Q: '?lang=en' }
+        : { LANG: 'ja', SITE: "NEO'S 2027 AIおみくじ", DESC: 'パックを破って、2027年のAI運勢を引こう。', LEAD: `${card.rarity}「${card.ja}」のカードが出ました`, CTA: '自分も引いてみる', HOME: '/', BY: '制作:', Q: '' });
       const tpl = await (await asset('/share.txt')).text();
       return html(tpl.replace(/__([A-Z]+)__/g, (_, k) => esc(v[k] ?? '')));
     }

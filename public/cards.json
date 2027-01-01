@@ -1,31 +1,212 @@
 {
   "hashtag": "AIおみくじ2027",
+  "hashtagEn": "AIFortune2027",
   "rarities": {
-    "N":   { "name": "ノーマル",         "rank": 0, "weight": 35, "fortune": "末吉" },
-    "R":   { "name": "レア",             "rank": 1, "weight": 28, "fortune": "小吉" },
-    "SR":  { "name": "スーパーレア",     "rank": 2, "weight": 18, "fortune": "中吉" },
-    "SSR": { "name": "ダブルスーパーレア", "rank": 3, "weight": 11, "fortune": "大吉" },
-    "UR":  { "name": "ウルトラレア",     "rank": 4, "weight": 6,  "fortune": "超大吉" },
-    "LR":  { "name": "レジェンドレア",   "rank": 5, "weight": 2,  "fortune": "神吉" }
+    "N": {
+      "name": "ノーマル",
+      "rank": 0,
+      "weight": 35,
+      "fortune": "末吉",
+      "nameEn": "Normal",
+      "fortuneEn": "Luck to Come"
+    },
+    "R": {
+      "name": "レア",
+      "rank": 1,
+      "weight": 28,
+      "fortune": "小吉",
+      "nameEn": "Rare",
+      "fortuneEn": "Small Luck"
+    },
+    "SR": {
+      "name": "スーパーレア",
+      "rank": 2,
+      "weight": 18,
+      "fortune": "中吉",
+      "nameEn": "Super Rare",
+      "fortuneEn": "Good Luck"
+    },
+    "SSR": {
+      "name": "ダブルスーパーレア",
+      "rank": 3,
+      "weight": 11,
+      "fortune": "大吉",
+      "nameEn": "Super Super Rare",
+      "fortuneEn": "Great Luck"
+    },
+    "UR": {
+      "name": "ウルトラレア",
+      "rank": 4,
+      "weight": 6,
+      "fortune": "超大吉",
+      "nameEn": "Ultra Rare",
+      "fortuneEn": "Mega Luck"
+    },
+    "LR": {
+      "name": "レジェンドレア",
+      "rank": 5,
+      "weight": 2,
+      "fortune": "神吉",
+      "nameEn": "Legend Rare",
+      "fortuneEn": "Godly Luck"
+    }
   },
   "cards": [
-    { "id": "001", "rarity": "N", "title": "STONE AGE MODE", "ja": "石器時代モード",
-      "messages": ["AIが落ちても、あなたは手で書ける。今年いちばんの強みはそれ。", "ログアウトされたら石板に戻ればいい。基礎体力がつく年。", "遠回りに見えた手作業が、あとで全部を助けてくれる。"],
-      "lucky": ["紙のノート", "有線マウス", "たき火の動画"] },
-    { "id": "002", "rarity": "R", "title": "FIRST TRY SUCCESS", "ja": "一発成功",
-      "messages": ["一発で動く。理由は分からないが、今日はもう触らないこと。", "テストが全部緑になる。疑う前に、まず喜んでいい。", "「とりあえず動かしてみた」が、そのまま完成品になる。"],
-      "lucky": ["ゲームパッド", "観葉植物", "2杯目のコーヒー"] },
-    { "id": "003", "rarity": "SR", "title": "AGENT SWARM", "ja": "エージェント大集合",
-      "messages": ["寝ている間に作業が進む。朝いちばんの仕事はレビュー。", "任せ上手になる年。指示は短く、確認は長く。", "仲間が一気に増える。名前をつけると愛着がわく。"],
-      "lucky": ["大きいモニター", "ヘルメット", "早起き"] },
-    { "id": "004", "rarity": "SSR", "title": "ONE PROMPT WONDER", "ja": "一行の奇跡",
-      "messages": ["たった1行で世界が生まれる。そのプロンプト、保存を忘れずに。", "思いつきがそのまま形になる。ためらう前にEnter。", "短い言葉ほど遠くまで届く。説明は一文で足りる。"],
-      "lucky": ["Enterキー", "金色のもの", "ひとことメモ"] },
-    { "id": "005", "rarity": "UR", "title": "INDIE GAME LEGEND", "ja": "個人開発の伝説",
-      "messages": ["趣味で作ったものに行列ができる。サーバーの準備を。", "ひとりで作ったものが、世界中で遊ばれる。", "公開ボタンを押した日が、記念日になる。"],
-      "lucky": ["花火", "応援コメント", "使い込んだキーボード"] },
-    { "id": "006", "rarity": "LR", "title": "VIBE CODING GOD", "ja": "バイブコーディングの神",
-      "messages": ["コーヒーを飲んでいるうちに完成する。冷める前に公開を。", "考えたことが、考え終わる前に動いている。", "座っているだけで世界が増える。たまには立って伸びを。"],
-      "lucky": ["王冠", "ふかふかの椅子", "マグカップ"] }
+    {
+      "id": "001",
+      "rarity": "N",
+      "title": "STONE AGE MODE",
+      "ja": "石器時代モード",
+      "messages": [
+        "AIが落ちても、あなたは手で書ける。今年いちばんの強みはそれ。",
+        "ログアウトされたら石板に戻ればいい。基礎体力がつく年。",
+        "遠回りに見えた手作業が、あとで全部を助けてくれる。"
+      ],
+      "lucky": [
+        "紙のノート",
+        "有線マウス",
+        "たき火の動画"
+      ],
+      "messagesEn": [
+        "Even if the AI goes down, you can still write it by hand. That's your edge this year.",
+        "Logged out? Just go back to the stone tablet. A year to build real strength.",
+        "The slow, manual way turns out to save everything later."
+      ],
+      "luckyEn": [
+        "A paper notebook",
+        "A wired mouse",
+        "A campfire video"
+      ]
+    },
+    {
+      "id": "002",
+      "rarity": "R",
+      "title": "FIRST TRY SUCCESS",
+      "ja": "一発成功",
+      "messages": [
+        "一発で動く。理由は分からないが、今日はもう触らないこと。",
+        "テストが全部緑になる。疑う前に、まず喜んでいい。",
+        "「とりあえず動かしてみた」が、そのまま完成品になる。"
+      ],
+      "lucky": [
+        "ゲームパッド",
+        "観葉植物",
+        "2杯目のコーヒー"
+      ],
+      "messagesEn": [
+        "It works on the first try. You don't know why, so don't touch it today.",
+        "Every test turns green. Celebrate first, doubt later.",
+        "Your quick little test becomes the finished product."
+      ],
+      "luckyEn": [
+        "A gamepad",
+        "A houseplant",
+        "A second cup of coffee"
+      ]
+    },
+    {
+      "id": "003",
+      "rarity": "SR",
+      "title": "AGENT SWARM",
+      "ja": "エージェント大集合",
+      "messages": [
+        "寝ている間に作業が進む。朝いちばんの仕事はレビュー。",
+        "任せ上手になる年。指示は短く、確認は長く。",
+        "仲間が一気に増える。名前をつけると愛着がわく。"
+      ],
+      "lucky": [
+        "大きいモニター",
+        "ヘルメット",
+        "早起き"
+      ],
+      "messagesEn": [
+        "Work gets done while you sleep. Your first job each morning: review.",
+        "A year to get good at delegating. Short instructions, long checks.",
+        "Your team suddenly grows. Give them names and you'll get attached."
+      ],
+      "luckyEn": [
+        "A big monitor",
+        "A hard hat",
+        "An early start"
+      ]
+    },
+    {
+      "id": "004",
+      "rarity": "SSR",
+      "title": "ONE PROMPT WONDER",
+      "ja": "一行の奇跡",
+      "messages": [
+        "たった1行で世界が生まれる。そのプロンプト、保存を忘れずに。",
+        "思いつきがそのまま形になる。ためらう前にEnter。",
+        "短い言葉ほど遠くまで届く。説明は一文で足りる。"
+      ],
+      "lucky": [
+        "Enterキー",
+        "金色のもの",
+        "ひとことメモ"
+      ],
+      "messagesEn": [
+        "One line creates a whole world. Don't forget to save that prompt.",
+        "Your ideas take shape right away. Hit Enter before you hesitate.",
+        "Short words travel far. One sentence is enough."
+      ],
+      "luckyEn": [
+        "The Enter key",
+        "Something gold",
+        "A short memo"
+      ]
+    },
+    {
+      "id": "005",
+      "rarity": "UR",
+      "title": "INDIE GAME LEGEND",
+      "ja": "個人開発の伝説",
+      "messages": [
+        "趣味で作ったものに行列ができる。サーバーの準備を。",
+        "ひとりで作ったものが、世界中で遊ばれる。",
+        "公開ボタンを押した日が、記念日になる。"
+      ],
+      "lucky": [
+        "花火",
+        "応援コメント",
+        "使い込んだキーボード"
+      ],
+      "messagesEn": [
+        "People line up for your hobby project. Get the servers ready.",
+        "Something you made alone gets played all over the world.",
+        "The day you hit publish becomes an anniversary."
+      ],
+      "luckyEn": [
+        "Fireworks",
+        "A kind comment",
+        "A well-worn keyboard"
+      ]
+    },
+    {
+      "id": "006",
+      "rarity": "LR",
+      "title": "VIBE CODING GOD",
+      "ja": "バイブコーディングの神",
+      "messages": [
+        "コーヒーを飲んでいるうちに完成する。冷める前に公開を。",
+        "考えたことが、考え終わる前に動いている。",
+        "座っているだけで世界が増える。たまには立って伸びを。"
+      ],
+      "lucky": [
+        "王冠",
+        "ふかふかの椅子",
+        "マグカップ"
+      ],
+      "messagesEn": [
+        "It's finished while you sip your coffee. Ship it before it gets cold.",
+        "Your idea is running before you finish thinking it.",
+        "Worlds appear while you just sit there. Do get up and stretch."
+      ],
+      "luckyEn": [
+        "A crown",
+        "A comfy chair",
+        "A mug"
+      ]
+    }
   ]
 }
