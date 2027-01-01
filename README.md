@@ -2,9 +2,9 @@
 
 パックを破って、2027年のAI運勢を引くおみくじサイトです。日本語と英語に対応しています。
 
-Tear open a pack and draw your AI fortune for 2027. English: https://neo-ai-fortune-2027.pages.dev/?lang=en
+Tear open a pack and draw your AI fortune for 2027. English: https://fortune.xneoxgenesisx.com/?lang=en
 
-**遊ぶ → https://neo-ai-fortune-2027.pages.dev/**
+**遊ぶ → https://fortune.xneoxgenesisx.com/**
 
 ![パック、大吉、神吉の画面](docs/screenshot.jpg)
 
