@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="font/dotgothic16.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20270101b">
+<link rel="stylesheet" href="style.css?v=20270101c">
 </head>
 <body data-phase="intro">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -28,7 +28,7 @@
 <main>
   <section id="play">
     <div id="slotPlay" class="slot"></div>
-    <div class="bar"><p id="hint"></p><button id="mainBtn" class="big" type="button"></button></div>
+    <div class="bar"><p id="hint"></p><div class="go"><button id="mainBtn" class="big" type="button"></button><button id="fiveBtn0" class="five" type="button" hidden>5連続で引く</button></div></div>
   </section>
   <section id="result" aria-live="polite" hidden>
     <div id="slotResult" class="slot"></div>
@@ -41,9 +41,18 @@
       <div id="rec" class="rec"><p class="recN"><b id="recN">0</b><span id="recU"></span></p><ol id="recF"></ol><canvas id="recLog" aria-hidden="true"></canvas></div>
       <div class="acts">
         <button id="againBtn" class="big" type="button">もう1回引く</button>
+        <button id="fiveBtn" class="five" type="button" hidden>5連続で引く</button>
         <button id="xBtn" type="button">Xに投稿</button>
         <button id="saveBtn" type="button">画像を保存</button>
       </div>
+    </div>
+  </section>
+  <section id="five" aria-live="polite" hidden>
+    <div id="slotFive" class="slot"></div>
+    <ol id="fiveL"></ol>
+    <div class="fiveBar">
+      <div id="fiveRec"></div>
+      <div class="acts"><button id="fiveAgain" class="big" type="button">もう5連</button><button id="fiveOne" type="button">1回だけ引く</button></div>
     </div>
   </section>
 </main>
@@ -61,6 +70,8 @@
   <div class="row"><span id="l-gyro">スマホの傾きで光らせる</span><button type="button" role="switch" data-sw="gyro" aria-checked="false" aria-labelledby="l-gyro"></button></div>
   <div class="row"><span id="l-vib">振動<small>対応する端末のみ</small></span><button type="button" role="switch" data-sw="vib" aria-checked="false" aria-labelledby="l-vib"></button></div>
 
+  <p class="fine keys">キーボード: スペースで開ける・次へ（押し続けると連続）、5キーで5連</p>
+
   <h3>音</h3>
   <div class="row"><span id="l-sound">効果音</span><button type="button" role="switch" data-sw="sound" aria-checked="false" aria-labelledby="l-sound"></button></div>
   <div class="row"><label for="vol">音量</label><input id="vol" type="range" min="10" max="100" step="10"></div>
@@ -74,29 +85,25 @@
   <h3>クレジット</h3>
   <div class="credit"><img src="img/icon.png" width="64" height="64" alt=""><p>企画・デザイン・制作<b>xNEOxGENESISx</b></p></div>
   <div class="links"><a href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">X（Twitter）をフォロー</a><a href="https://github.com/xNEOxGENESISx" target="_blank" rel="noopener">GitHubを見る</a><a href="https://github.com/xNEOxGENESISx/neo-ai-fortune-2027" target="_blank" rel="noopener">このサイトのコード</a></div>
-  <p class="fine">フォント: DotGothic16（SIL Open Font License）</p>
+  <p class="fine">フォント: DotGothic16、Dela Gothic One（SIL Open Font License）</p>
 </dialog>
 <dialog id="thanks" aria-labelledby="thxT">
   <canvas id="thxFx" aria-hidden="true"></canvas>
-  <p id="thxDemo" hidden>見本の記録です</p>
-  <h2 id="thxT"></h2>
-  <ol id="thxCards"></ol>
-  <div class="score">
+  <div class="fan"><ol id="thxCards"></ol><p id="thxSeal"><small>運の称号</small><b id="thxRank"></b></p></div>
+  <div class="tell">
+    <p id="thxDemo" hidden>見本の記録です</p>
+    <h2 id="thxT"><small id="thxT1"></small><span id="thxT2"></span></h2>
     <p class="hero"><b id="thxNum">0</b><span id="thxU"></span></p>
-    <canvas id="thxLog" aria-hidden="true"></canvas>
-    <p class="key">1マスが1回。色はレア度</p>
-    <dl><div><dt>レジェンドレア初登場</dt><dd id="thxLR"></dd></div><div><dt>コンプリートまでの時間</dt><dd id="thxTime"></dd></div></dl>
-    <p id="thxAvg"></p>
+    <dl><div><dt>レジェンドレア</dt><dd id="thxLR"></dd></div><div><dt>かかった時間</dt><dd id="thxTime"></dd></div><div><dt>そろう早さ</dt><dd id="thxAvg"></dd></div></dl>
+    <p class="ty">遊んでくれてありがとう！<small>2027年が、作るのが楽しい1年になりますように。 xNEOxGENESISx</small></p>
+    <a id="thxX" class="post" href="https://x.com/intent/post" target="_blank" rel="noopener">この記録をXに投稿</a>
+    <div class="links"><button id="thxSave" type="button">画像を保存</button><button id="thxAgain" type="button">もっと引く</button></div>
+    <div class="links"><a class="sub" href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">作者をフォロー</a><button type="button" class="sub" data-close>閉じる</button></div>
   </div>
-  <p class="ty">遊んでくれてありがとう！</p>
-  <p>2027年が、作るのが楽しい1年になりますように。</p>
-  <p class="sig">xNEOxGENESISx</p>
-  <a id="thxX" class="post" href="https://x.com/intent/post" target="_blank" rel="noopener">この記録をXに投稿</a>
-  <div class="links"><button id="thxSave" type="button">画像を保存</button><button id="thxAgain" type="button">もっと引く</button></div>
-  <div class="links"><a class="sub" href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">作者をフォロー</a><button type="button" class="sub" data-close>閉じる</button></div>
+  <div class="city"><canvas id="thxLog" aria-hidden="true"></canvas></div>
 </dialog>
 <p id="toast" role="status"></p>
-<script src="sound.js?v=20270101b"></script>
-<script src="app.js?v=20270101b"></script>
+<script src="sound.js?v=20270101c"></script>
+<script src="app.js?v=20270101c"></script>
 </body>
 </html>

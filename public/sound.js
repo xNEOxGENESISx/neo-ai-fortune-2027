@@ -36,6 +36,10 @@ return{
  volume(v){out.gain.setTargetAtTime(v<=0?0:(v/100)**1.6*2.1,ctx.currentTime,.02)},
  /* 花火: 遠くで開く低い音と火の粉だけ */
  firework(i=0){const t=now();taiko(t,.3,54+i*5,.5);noise(t,.5,.07,'lowpass',[1400,600,300],.7,{send:.5});noise(t+.12,.5,.018,'highpass',[5200,6000,7000],.7,{send:.4})},
+ /* 5連の「パッ」。1枚ごとに琴が1段ずつ上がる */
+ pa(i,r=0){const t=now();taiko(t,.34+r*.05,92-i*3,.2);clap(t,.13+r*.015,1180+i*130);koto(note(5+i*2),t+.005,.26,-.4+i*.2);koto(note(8+i*2),t+.03,.15,.4-i*.2);if(r>1)bell(note(13+r),t,.03+.012*r,1.1);if(r>2)suzu(t+.02,.035,9,.4)},
+ /* コンプリート: 無音のあとの大太鼓と駆け上がり */
+ finale(){const t=now();taiko(t,.95,52,1.3);taiko(t+.02,.6,74,.7);noise(t,.9,.16,'lowpass',[2600,700,180],.6,{send:.6});gliss(3,16,t+.06,.036,.25);bell(note(5),t,.16,4);suzu(t+.1,.05,26,1.3);taiko(t+1.12,.5,86,.3);clap(t+1.14,.22,1300);[[15,1.45],[17,1.65],[18,1.85],[20,2.15]].forEach(([n,a],i)=>{koto(note(n),t+a,.27,i%2?.25:-.25);koto(note(n-5),t+a+.02,.13)});taiko(t+2.15,.7,58,1);pad([note(0),note(3),note(5),note(7)],t,2.2,.028);pad([note(0),note(3),note(5),note(8),note(10)],t+2.1,3.6,.03)},
  tick(){clap(now(),.09,1180)},
  intro(){const t=now();noise(t,.42,.12,'bandpass',[500,1900,700],.7,{att:.1});suzu(t+.34,.075,7,.28);taiko(t+.36,.16,90,.16)},
  /* 箔が裂ける音。短い粒を重ね、進むほど明るくする */
