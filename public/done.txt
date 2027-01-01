@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="__LANG__"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__HEAD__｜__SITE__</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#070919">
+<meta property="og:type" content="website"><meta property="og:url" content="__ORIGIN__/done/__N____Q__">
+<meta property="og:title" content="__HEAD__｜__SITE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="__ORIGIN__/og/done/__N__.png__Q__"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/style.css"></head>
+<body class="share"><img class="doneImg" src="/og/done/__N__.png__Q__" width="1200" height="630" alt="__HEAD__">
+<p class="f">__HEAD__</p><p>__LEAD__</p><a class="big" href="__HOME__">__CTA__</a><p class="by">__BY__ <a href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">xNEOxGENESISx</a></p></body></html>

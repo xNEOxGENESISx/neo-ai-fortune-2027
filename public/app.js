@@ -7,11 +7,11 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('neo27-'+k))??d
 const A=p=>window.__ASSETS?.[p]??p;
 const DB=window.__CARDS??await(await fetch('cards.json')).json();
 const CARDS=DB.cards.map(c=>({...c,r:DB.rarities[c.rarity]}));
-const qs=new URLSearchParams(location.search),testId=qs.get('test');
+const qs=new URLSearchParams(location.search),testId=qs.get('test')??window.__TEST;
 /* 言語。既定は日本語で、切り替えた人だけ英語になる */
 let lang=['ja','en'].includes(qs.get('lang'))?qs.get('lang'):store.get('lang','ja');
 const L=(ja,en)=>lang==='en'?en:ja,tr=(o,k)=>lang==='en'&&o[k+'En']||o[k];
-const EN={'図鑑':'Cards','設定':'Settings','ラッキーアイテム':'Lucky item','もう1回引く':'Draw again','Xに投稿':'Post on X','画像を保存':'Save image','カード図鑑':'Card Collection','閉じる':'Close','コンプリートのお礼を見る':'See the thank-you message','言語':'Language','操作':'Controls','パックの開け方':'Open packs by','なぞる':'Swipe','タップ':'Tap','カードを自動でめくる':'Flip cards automatically','スマホの傾きで光らせる':'Tilt phone to shine','振動':'Vibration','対応する端末のみ':'On supported devices','音':'Sound','効果音':'Sound effects','音量':'Volume','表示':'Display','演出を短くする':'Shorter animations','続けて引くときに':'For drawing many in a row','動き':'Motion','画質':'Quality','自動':'Auto','きれい':'High','軽い':'Light','データ':'Data','集めたカード':'Collected cards','クレジット':'Credits','企画・デザイン・制作':'Concept, design & development','X（Twitter）をフォロー':'Follow on X (Twitter)','GitHubを見る':'View GitHub','このサイトのコード':'Source code','フォント: DotGothic16（SIL Open Font License）':'Font: DotGothic16 (SIL Open Font License)','コンプリート！':'Complete!','遊んでくれて':'Thank you','ありがとう！':'for playing!','2027年が、作るのが楽しい1年になりますように。':'May 2027 be a year full of joy in making things.','Xで報告する':'Share on X','作者をフォロー':'Follow the creator','もっと引く':'Keep drawing'};
+const EN={'図鑑':'Cards','設定':'Settings','ラッキーアイテム':'Lucky item','もう1回引く':'Draw again','Xに投稿':'Post on X','画像を保存':'Save image','カード図鑑':'Card Collection','閉じる':'Close','コンプリートの記録を見る':'See your completion record','言語':'Language','操作':'Controls','パックの開け方':'Open packs by','なぞる':'Swipe','タップ':'Tap','カードを自動でめくる':'Flip cards automatically','スマホの傾きで光らせる':'Tilt phone to shine','振動':'Vibration','対応する端末のみ':'On supported devices','音':'Sound','効果音':'Sound effects','音量':'Volume','表示':'Display','演出を短くする':'Shorter animations','続けて引くときに':'For drawing many in a row','動き':'Motion','画質':'Quality','自動':'Auto','きれい':'High','軽い':'Light','データ':'Data','集めたカード':'Collected cards','クレジット':'Credits','企画・デザイン・制作':'Concept, design & development','X（Twitter）をフォロー':'Follow on X (Twitter)','GitHubを見る':'View GitHub','このサイトのコード':'Source code','フォント: DotGothic16（SIL Open Font License）':'Font: DotGothic16 (SIL Open Font License)','見本の記録です':'Sample record','1マスが1回。色はレア度':'One square per draw, colored by rarity','レジェンドレア初登場':'First Legend Rare','コンプリートまでの時間':'Time to complete','遊んでくれてありがとう！':'Thank you for playing!','2027年が、作るのが楽しい1年になりますように。':'May 2027 be a year full of joy in making things.','この記録をXに投稿':'Post this record on X','作者をフォロー':'Follow the creator','もっと引く':'Keep drawing'};
 const fixed=[];{const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(EN[k])fixed.push([n,n.data,n.data.replace(k,EN[k])])}}
 
 /* レア度ごとの光。a/b=背景の光線、p=紙吹雪 */
@@ -29,6 +29,15 @@ const mq=matchMedia('(prefers-reduced-motion: reduce)');
 const DEF={sound:true,vol:70,tearBy:'swipe',autoFlip:false,quick:false,vib:true,gyro:false,motion:null,quality:'auto'};
 const cfg={...DEF,...store.get('cfg2',{})};
 let motion=cfg.motion??!mq.matches,own=store.get('own',{}),sound=cfg.sound;
+/* 引いた記録。n=合計、s=引いた順のカードID、first=初めて出た回、t0=最初のパック、done=そろった時点。
+   記録を始める前に引いたぶんは pre に枚数だけ残し、分からない項目は null にする。?test= のときは保存しない */
+const sum=o=>CARDS.reduce((s,c)=>s+(o[c.id]||0),0),keep=(k,v)=>{if(!testId)store.set(k,v)};
+function newLog(){const n=sum(own),first={};for(const c of CARDS)if(own[c.id])first[c.id]=null;return{n,pre:n,s:[],first,t0:null,done:n&&CARDS.every(c=>own[c.id])?{n:null,t:null}:null}}
+let log=store.get('log',null)??newLog();
+const SAMPLE='001 002 001 003 002 001 001 004 003 002 001 001 002 004 001 003 002 001 002 005 001 003 001 002 004 001 001 002 003 001 002 001 005 003 001 002 001 006'.split(' ');
+if(testId==='complete'||testId==='thanks'){own={};log={n:0,pre:0,s:[],first:{},t0:Date.now()-872e3,done:null};for(const id of SAMPLE)if(CARDS.some(c=>c.id===id))record(id)}
+function record(id){own[id]=(own[id]||0)+1;log.n++;log.s.push(id);if(log.s.length>5000){log.s.shift();log.pre++}const fresh=!(id in log.first);if(fresh)log.first[id]=log.n;if(!log.done&&CARDS.every(c=>own[c.id]))log.done={n:log.n,t:log.t0?Date.now()-log.t0:null};return fresh}
+const nth=n=>n==null?'-':L(`${n}回目`,`#${n}`);
 mq.addEventListener('change',()=>{if(cfg.motion===null){motion=!mq.matches;tools();wake()}});
 const buzz=p=>{if(cfg.vib)navigator.vibrate?.(p)};
 
@@ -160,14 +169,21 @@ function ui(){body.dataset.phase=phase;const night=phase!=='intro'&&phase!=='idl
  if(!ok)document.documentElement.style.setProperty('--img',`url("${A(`img/${phase==='result'?card.id:phase==='ready'?'back':'pack'}.webp`)}")`)}
 function go(p){rest=0;amp=motion?1:0;phase=p;t=0;ui();wake()}
 function start(){clearTimeout(thxT);viewing=false;pick(testId&&CARDS.find(c=>c.id===testId)||draw());tear=0;auto=false;level=-1;parts.length=0;glow=0;ptr.on=false;drag=null;go('intro');snap();play('intro')}
-function opened(){play('open',spd());buzz(20);burst(26,['#ffd21a','#fff3a8','#ffffff'],{y:S.y+S.h*.42,h:4,v:.6});go('open')}
+function opened(){if(!log.n&&!log.t0){log.t0=Date.now();keep('log',log)}play('open',spd());buzz(20);burst(26,['#ffd21a','#fff3a8','#ffffff'],{y:S.y+S.h*.42,h:4,v:.6});go('open')}
 function charge(){if(phase!=='ready')return;level=-1;go('charge')}
 function toFlip(){play('flip',card.r.rank);go('flip')}
 function impact(){const r=card.r.rank;play('hit',r);buzz(r>2?[30,40,60]:15);if(motion){ring=.001;shake=[5,3,5,9,12,16][r];pop.v=[2,2.5,3,4,5,6][r]}
- if(!viewing&&!testId){own[card.id]=(own[card.id]||0)+1;store.set('own',own)}show();burst([14,50,90,150,230,380][r],LOOK[r].p,{v:.8+r*.12});if(!viewing)maybeThanks()}
-function fill(){const c=card,r=c.r;document.documentElement.style.setProperty('--rar',LOOK[r.rank].css);$('#rRar').textContent=c.rarity;$('#rRarName').textContent=tr(r,'name');$('#rFortune').textContent=tr(r,'fortune');$('#rTitle').textContent=c.title;$('#rJa').textContent=L(c.ja,'');$('#rMsg').textContent=tr(c,'messages')[msg];$('#rLucky').textContent=tr(c,'lucky')[lucky]}
+ let fresh=false;if(!viewing){fresh=record(card.id);keep('own',own);keep('log',log)}show(fresh);burst([14,50,90,150,230,380][r],LOOK[r].p,{v:.8+r*.12});if(!viewing)maybeThanks()}
+function fill(){const c=card,r=c.r;document.documentElement.style.setProperty('--rar',LOOK[r.rank].css);$('#rRar').textContent=c.rarity;$('#rRarName').textContent=tr(r,'name');$('#rFortune').textContent=tr(r,'fortune');$('#rTitle').textContent=c.title;$('#rJa').textContent=L(c.ja,'');$('#rMsg').textContent=tr(c,'messages')[msg];$('#rLucky').textContent=tr(c,'lucky')[lucky];recUI()}
+/* 引くたびに積み重なる記録。1マス=1回で、色はレア度 */
+const colOf=id=>LOOK[CARDS.find(c=>c.id===id)?.r.rank??0].css;
+function blocks(cv,n,o={}){const d=Math.min(devicePixelRatio||1,3),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;cv.width=Math.round(w*d);cv.height=Math.round(h*d);const g=cv.getContext('2d'),all=Math.max(o.total??n,o.min??1);let c=o.max??16;while(c>2&&Math.floor(w/c)*Math.floor(h/c)<all)c-=.5;const per=Math.floor(w/c),rows=Math.floor(h/c),from=Math.max(0,n-per*rows),gap=c>5?2:c>3?1:0;
+ for(let i=from;i<n;i++){const j=i-from,x=j%per*c,y=(j/per|0)*c,id=i<log.pre?null:log.s[i-log.pre],hit=id&&log.first[id]===i+1;g.fillStyle=id?colOf(id):'#5b5f86';const X=Math.round(x*d),Y=Math.round(y*d),z=Math.round((c-gap)*d);g.fillRect(X,Y,z,z);if(hit&&c>6){const q=Math.round(z*.3);g.fillStyle='#070919';g.fillRect(X+q,Y+q,z-2*q,z-2*q)}}}
+function recUI(fresh){$('#recN').textContent=log.n;$('#recU').textContent=L('回引いた',log.n===1?'draw':'draws');
+ $('#recF').replaceChildren(...CARDS.map(c=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),got=c.id in log.first,v=log.first[c.id];b.textContent=c.rarity;s.textContent=got?(v==null?L('済','Yes'):nth(v)):L('まだ','-');li.style.setProperty('--c',LOOK[c.r.rank].css);li.className=(got?'got':'')+(fresh&&c.id===card.id?' new':'');return li.append(b,s),li}));
+ blocks($('#recLog'),log.n,{max:12})}
 function setLang(l){lang=l;store.set('lang',l);document.documentElement.lang=l;document.title=L("NEO'S 2027 AIおみくじ","NEO'S 2027 AI Fortune Cards");for(const[n,ja,en]of fixed)n.data=l==='en'?en:ja;$('#langBtn i').textContent=L('EN','あ');$('#langBtn span').textContent=L('English','日本語');$('#langBtn').setAttribute('aria-label',L('Switch to English','日本語に切り替える'));$('#langBtn').lang=L('en','ja');unsure();ui();if(card&&phase==='result')fill();if(slots.slotPlay){measure();wake()}}
-function show(){fill();go('result');tools();measure();if(!motion)snap();$('#againBtn').focus({preventScroll:true})}
+function show(fresh){fill();go('result');recUI(fresh);const q=$('#rec');q.classList.remove('up');if(!viewing){void q.offsetWidth;q.classList.add('up')}tools();measure();if(!motion)snap();$('#againBtn').focus({preventScroll:true})}
 
 /* ---------- 袋からカードが抜ける動き ----------
    カードは袋の内側（切り口の下、底の圧着の上）に収まる大きさで入っている。
@@ -245,7 +261,7 @@ const up=e=>{if(!drag)return;const tap=drag.far<8;drag=null;if(e.pointerType!=='
 cv.onpointerup=up;cv.onpointercancel=up;cv.onpointerleave=e=>{if(e.pointerType==='mouse'&&!drag)ptr.on=false};
 $('#mainBtn').onclick=()=>{if(phase==='idle'){auto=true;ui();wake()}else charge()};
 $('#againBtn').onclick=()=>start();
-addEventListener('resize',()=>{resize();if(!motion)snap()});
+addEventListener('resize',()=>{resize();if(!motion)snap();if(phase==='result')recUI();if(thx.open&&!thxR)blocks($('#thxLog'),log.done?.n??log.n,{max:18})});
 /* スマホの傾き。iPhoneは許可が要るので、設定でONにした操作の中で確認を出す */
 let gz=null;const onGyro=e=>{if(e.gamma==null||!motion||drag)return;gz??={g:e.gamma,b:e.beta,x:0,y:0};gz.g=mix(gz.g,e.gamma,.01);gz.b=mix(gz.b,e.beta,.01);const x=clamp((e.gamma-gz.g)/22,-1,1),y=clamp((e.beta-gz.b)/22,-1,1);if(Math.hypot(x-gz.x,y-gz.y)<.04)return;gz.x=x;gz.y=y;ptr.x=x;ptr.y=y;ptr.on=true;wake(true)};
 async function gyro(on){removeEventListener('deviceorientation',onGyro);gz=null;ptr.on=false;if(!on)return true;const D=window.DeviceOrientationEvent;if(!D)return false;if(D.requestPermission){try{if(await D.requestPermission()!=='granted')return false}catch{return false}}addEventListener('deviceorientation',onGyro);return true}
@@ -265,22 +281,64 @@ setD.addEventListener('click',async e=>{const b=e.target.closest('[data-sw]');if
 setD.addEventListener('change',e=>{const i=e.target;if(i.type==='radio'){cfg[i.name]=i.value;if(i.name==='quality'){auto_q=0;resize()}else ui()}else if(i.id==='vol'){cfg.vol=+i.value;snd?.volume(cfg.vol);play('level',1)}saveCfg()});
 let sure=false;const wipe=$('#wipe'),unsure=()=>{sure=false;wipe.textContent=L('図鑑をリセット','Reset collection')};
 $('#langBtn').onclick=()=>{play('tick');setLang(L('en','ja'))};
-wipe.onclick=()=>{if(!sure){sure=true;wipe.textContent=L('本当に消す','Really erase?');return}own={};store.set('own',own);store.set('done',false);unsure();tools();toast(L('図鑑をリセットしました','Collection reset'))};
+wipe.onclick=()=>{if(!sure){sure=true;wipe.textContent=L('本当に消す','Really erase?');return}own={};log=newLog();keep('own',own);keep('log',log);keep('done',false);unsure();tools();toast(L('図鑑をリセットしました','Collection reset'))};
 $('#setBtn').onclick=()=>{play('tick');unsure();syncSet();setD.showModal()};
 const book=$('#book');
-$('#bookBtn').onclick=()=>{play('tick');$('#bookThx').hidden=have()<CARDS.length;const all=CARDS.reduce((s,c)=>s+(own[c.id]||0),0);$('#bookLead').textContent=have()===CARDS.length?L(`全${CARDS.length}種類コンプリート！ これまでに${all}枚引きました。`,`All ${CARDS.length} cards collected! ${all} drawn so far.`):L(`${CARDS.length}種類のうち${have()}種類。％は出る確率です。`,`${have()} of ${CARDS.length} collected. % is the chance of each card.`);
- $('#grid').replaceChildren(...CARDS.map(c=>{const li=document.createElement('li'),b=document.createElement('button'),n=own[c.id]||0,im=new Image,rr=document.createElement('b'),s=document.createElement('small');b.type='button';b.disabled=!n;im.src=A(`img/${n?c.id+'-s':'back'}.webp`);im.alt=n?c.title:L('まだ引いていないカード','Not drawn yet');rr.textContent=c.rarity;rr.style.color=LOOK[c.r.rank].css;s.textContent=`${c.r.weight/CARDS.filter(d=>d.rarity===c.rarity).length}%`+(n?L(`・${n}枚`,` / x${n}`):'');b.append(im,rr,s);b.onclick=()=>{book.close();viewing=true;level=c.r.rank;pick(c);parts.length=0;show()};li.append(b);return li}));book.showModal()};
-/* 全種類そろった最初の1回だけ、お礼を出す。図鑑からいつでも見返せる */
-const thx=$('#thanks');let thxT;
-function thanks(){const all=CARDS.reduce((s,c)=>s+(own[c.id]||0),0);$('#thxCards').replaceChildren(...CARDS.map(c=>{const i=new Image;i.src=A(`img/${c.id}-s.webp`);i.alt=c.title;return i}));$('#thxN').textContent=all?L(`${all}枚引いて、全${CARDS.length}種類がそろいました。`,`You drew ${all} cards and collected all ${CARDS.length}.`):L(`全${CARDS.length}種類がそろいました。`,`You collected all ${CARDS.length} cards.`);play('thanks');if(!thx.open)thx.showModal()}
-function maybeThanks(){clearTimeout(thxT);if(testId==='thanks'||!testId&&have()===CARDS.length&&!store.get('done',false))thxT=setTimeout(()=>{if(phase!=='result'||document.querySelector('dialog[open]'))return maybeThanks();store.set('done',true);thanks()},motion?2400:1200)}
-$('#thxX').onclick=()=>tweet(L(`NEO'S 2027 AIおみくじ、全${CARDS.length}種類コンプリート！\n\n#${DB.hashtag}\n`,`I collected all ${CARDS.length} of NEO'S 2027 AI Fortune Cards!\n\n#${DB.hashtagEn}\n`),L('/','/?lang=en'));
+$('#bookBtn').onclick=()=>{play('tick');$('#bookThx').hidden=have()<CARDS.length;const all=log.n;$('#bookLead').textContent=have()===CARDS.length?L(`全${CARDS.length}種類コンプリート！ これまでに${all}回引きました。`,`All ${CARDS.length} cards collected! ${all} drawn so far.`):L(`${CARDS.length}種類のうち${have()}種類。これまでに${all}回引きました。％は出る確率です。`,`${have()} of ${CARDS.length} collected in ${all} draws. % is the chance of each card.`);
+ $('#grid').replaceChildren(...CARDS.map(c=>{const li=document.createElement('li'),b=document.createElement('button'),n=own[c.id]||0,im=new Image,rr=document.createElement('b'),s=document.createElement('small');b.type='button';b.disabled=!n;im.src=A(`img/${n?c.id+'-s':'back'}.webp`);im.alt=n?c.title:L('まだ引いていないカード','Not drawn yet');rr.textContent=c.rarity;rr.style.color=LOOK[c.r.rank].css;s.textContent=`${c.r.weight/CARDS.filter(d=>d.rarity===c.rarity).length}%`+(n?L(`・${n}枚`,` / x${n}`):'');b.append(im,rr,s);if(log.first[c.id]){const f=document.createElement('small');f.textContent=L(`${log.first[c.id]}回目に初登場`,`First on #${log.first[c.id]}`);b.append(f)}b.onclick=()=>{book.close();viewing=true;level=c.r.rank;pick(c);parts.length=0;show()};li.append(b);return li}));book.showModal()};
+/* 全種類そろった最初の1回だけ、そこまでの道のりを早回しで見せる。図鑑からいつでも見返せる */
+const thx=$('#thanks');let thxT,thxR=0;
+const span=ms=>{const m=Math.max(1,Math.round(ms/1e3)),d=m/86400|0,h=m%86400/3600|0,i=m%3600/60|0,s=m%60,j=(...p)=>p.filter(x=>x[0]).slice(0,2).map(([n,a,b])=>L(n+a,n+b)).join(L('',' '));return j([d,'日','d'],[h,'時間','h'],[i,'分','m'],[s,'秒','s'])};
+/* 全種類そろうまでの平均回数（確率から計算） */
+const average=(()=>{const W=CARDS.reduce((s,c)=>s+c.r.weight/CARDS.filter(d=>d.rarity===c.rarity).length,0),p=CARDS.map(c=>c.r.weight/CARDS.filter(d=>d.rarity===c.rarity).length/W);if(p.length>16)return 0;let e=0;for(let m=1;m<1<<p.length;m++){let q=0,b=0;p.forEach((x,i)=>{if(m>>i&1){q+=x;b++}});e+=(b%2?1:-1)/q}return Math.round(e)})();
+const topCard=()=>CARDS.reduce((a,c)=>c.r.rank>a.r.rank?c:a);
+function thanks(){const known=log.done?.n!=null,N=known?log.done.n:log.n,top=topCard(),lis=CARDS.map(c=>{const li=document.createElement('li'),i=new Image,b=document.createElement('b'),s=document.createElement('span');i.src=A(`img/${c.id}-s.webp`);i.alt=c.title;b.textContent=c.rarity;s.textContent=nth(log.first[c.id]);li.style.setProperty('--c',LOOK[c.r.rank].css);li.append(i,b,s);return li});
+ $('#thxDemo').hidden=!['complete','thanks'].includes(testId);$('#thxT').textContent=L(`全${CARDS.length}種類コンプリート！`,`All ${CARDS.length} collected!`);$('#thxCards').replaceChildren(...lis);
+ $('#thxU').textContent=known?L('回でコンプリート','draws to complete'):L('回引いてコンプリート','draws so far, complete');
+ $('#thxLR').textContent=log.first[top.id]==null?L('記録なし','No record'):nth(log.first[top.id]);$('#thxTime').textContent=log.done?.t!=null?span(log.done.t):L('記録なし','No record');
+ $('#thxX').href=thxPost();
+ const df=average-N;$('#thxAvg').textContent=!known||!average?'':L(`平均は約${average}回。`,`The average is about ${average}. `)+(df>0?L(`平均より${df}回早くそろいました！`,`You were ${df} draws faster!`):df<0?L(`平均より${-df}回多く、あきらめず引ききりました！`,`You kept going ${-df} draws past it!`):L('ぴったり平均です！','You matched it exactly!'));
+ const num=$('#thxNum'),cvs=$('#thxLog'),at=c=>log.first[c.id]??1;let seen=-1;
+ const put=n=>{num.textContent=n;blocks(cvs,n,{total:N,max:18});lis.forEach((li,i)=>{const on=n>=at(CARDS[i]);if(on&&!li.classList.contains('on')){li.classList.add('on');if(seen>=0)play('level',CARDS[i].r.rank)}});seen=n};
+ const end=()=>{cancelAnimationFrame(thxR);thxR=0;put(N);thx.classList.add('fin');play('thanks');celebrate()};
+ thx.classList.remove('fin');if(!thx.open)thx.showModal();thx.scrollTop=0;thx.focus();
+ if(!motion)return end();put(0);const D=Math.min(4200,1500+N*55),t0=performance.now()+450;
+ const run=now=>{const u=clamp((now-t0)/D),n=Math.floor(N*(1-(1-u)**1.7)+1e-6);if(u>=1)return end();if(n!==seen){if(n%3===0)play('tick');put(n)}thxR=requestAnimationFrame(run)};cancelAnimationFrame(thxR);thxR=requestAnimationFrame(run);
+ thx.onpointerdown=e=>{if(thxR&&!e.target.closest('button,a'))end()}}
+thx.addEventListener('close',()=>{cancelAnimationFrame(thxR);thxR=0;cancelAnimationFrame(fxR);fxR=0});
+/* そろった瞬間のお祝い。花火3発と、数秒で降りきる紙吹雪。動きOFFでは出さない。fxDraw(t) は時刻だけで絵が決まる */
+let fxR=0,fxDraw=()=>{};
+function celebrate(){cancelAnimationFrame(fxR);fxR=0;const cv=$('#thxFx'),g=cv.getContext('2d'),d=Math.min(devicePixelRatio||1,1.5),w=innerWidth,h=innerHeight;cv.width=Math.round(w*d);cv.height=Math.round(h*d);if(!motion)return;
+ const R=Math.random,PAL=['#e8432e','#ff5fc0','#00a6d6','#7a3ff2','#ffffff'],px=w<600?5:6,wide=w>=900,q=v=>Math.round(v/px*2)*px/2,END=6.2;
+ const shells=(wide?[[.1,.34],[.9,.24],[.5,.13]]:[[.2,.2],[.82,.14],[.5,.3]]).map(([x,y],i)=>({x:w*x,y:h*y,t:.1+i*.55,c:PAL[i],c2:PAL[(i*2+4)%5],r:Math.min(w*(wide?.11:.27),h*.2)*(i===2?1.15:1),a:R()}));
+ const bits=Array.from({length:Math.round((wide?90:54)*pMul())},()=>({x:R()*w,t:.5+R()*1.7,v:h*(.3+R()*.16),s:px*(1+(R()*2|0)),a:R()*TAU,f:5+R()*6,w:12+R()*26,c:PAL[R()*PAL.length|0]}));
+ const box=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(q(x),q(y),a,b)};
+ fxDraw=t=>{g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  for(const s of shells){const u=(t-s.t)/.5;if(u>0&&u<1)for(let i=0;i<5;i++)box(s.x,mix(h,s.y,outC(clamp(u-i*.045))),px,px,i?s.c:'#0a0b16');
+   const b=(t-s.t-.5)/1.25;if(b>0&&b<1)for(let k=0;k<2;k++){const n=k?12:20,rr=s.r*(k?.55:1);for(let i=0;i<n;i++){const a=(i+s.a)/n*TAU;for(let j=0;j<3;j++){const e=outC(clamp(b*1.25-j*.07));if(e<=0||b>.62&&(i+j)%2||b>.84&&(i+j)%4)continue;const z=j?px:px*1.5;box(s.x+Math.cos(a)*rr*e,s.y+Math.sin(a)*rr*e+b*b*h*.05,z,z,k?s.c2:s.c)}}}}
+  for(const p of bits){const a=t-p.t;if(a<0)continue;const y=a*p.v-20;if(y>h)continue;box(p.x+Math.sin(p.a+a*2.1)*p.w,y,p.s,Math.max(px/2,Math.round(Math.abs(Math.cos(p.a+a*p.f))*p.s*1.4)),p.c)}};
+ const t0=performance.now(),fired=new Set;const run=now=>{const t=(now-t0)/1e3;shells.forEach((s,i)=>{if(t>=s.t+.5&&!fired.has(i)){fired.add(i);play('firework',i)}});fxDraw(Math.max(0,t));if(t<END)fxR=requestAnimationFrame(run);else{fxR=0;g.clearRect(0,0,w,h)}};fxR=requestAnimationFrame(run)}
+function maybeThanks(){clearTimeout(thxT);if(have()===CARDS.length&&!store.get('done',false)&&!log.shown)thxT=setTimeout(()=>{if(phase!=='result'||document.querySelector('dialog[open]'))return maybeThanks();log.shown=true;keep('log',log);keep('done',true);thanks()},motion?2400:1200)}
+/* 共有。/done/回数 のページを付けるので、Xには回数入りの画像カードが出る */
+const postUrl=(text,path)=>{const q=new URLSearchParams({text});if(/^https?:$/.test(location.protocol)&&!window.__ASSETS)q.set('url',location.origin+path);return'https://x.com/intent/post?'+q.toString().replaceAll('+','%20')};
+function thxPost(){const n=log.done?.n,m=n??log.n,f=log.first[topCard().id],q=new URLSearchParams;if(f)q.set('lr',f);if(lang==='en')q.set('lang','en');
+ return postUrl(L(`NEO'S 2027 AIおみくじ\n${m}回${n?'で':'引いて'}全${CARDS.length}種類コンプリート！\n${f?`レジェンドレアは${f}回目に登場\n`:''}\n#${DB.hashtag}\n`,`NEO'S 2027 AI Fortune Cards\nCollected all ${CARDS.length} in ${m} draws!\n${f?`Legend Rare appeared on draw #${f}\n`:''}\n#${DB.hashtag}\n`),n?`/done/${Math.min(n,9999)}${q.size?'?'+q:''}`:L('/','/?lang=en'))}
+/* コンプリート画面を1枚の画像にする */
+async function thxPoster(){const n=log.done?.n??log.n,w=1080,h=1350,k=document.createElement('canvas'),g=k.getContext('2d'),f=log.first[topCard().id];k.width=w;k.height=h;await document.fonts.ready;const ims=await Promise.all(CARDS.map(c=>loadImg(c.id)));
+ const T=(s,x,y,z,c,al='center')=>{g.font=z+'px Dot,sans-serif';g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y)};const Y='#ffd21a',I='#0a0b16';g.fillStyle=Y;g.fillRect(0,0,w,h);
+ T($('#thxT').textContent,w/2,108,80,I);const per=Math.min(6,CARDS.length),cw=(w-96-(per-1)*12)/per;CARDS.slice(0,6).forEach((c,i)=>{const x=48+i*(cw+12),y=150;g.fillStyle=I;g.fillRect(x,y,cw,cw*1.5+76);g.drawImage(ims[i],x,y,cw,cw*1.5);T(c.rarity,x+cw/2,y+cw*1.5+34,30,LOOK[c.r.rank].css);T(nth(log.first[c.id]),x+cw/2,y+cw*1.5+66,26,'#fff')});
+ g.fillStyle=I;g.fillRect(48,490,w-96,690);g.font='240px Dot,sans-serif';const a=g.measureText(n).width,u=$('#thxU').textContent;g.font='52px Dot,sans-serif';const b=g.measureText(u).width,x=(w-a-b-24)/2;T(n,x,718,240,Y,'left');T(u,x+a+24,718,52,Y,'left');
+ const W=w-176,H=150;let c=44;while(c>3&&Math.floor(W/c)*Math.floor(H/c)<n)c--;const p=Math.floor(W/c),m=Math.min(n,p*Math.floor(H/c));for(let i=n-m;i<n;i++){const j=i-n+m,id=i<log.pre?null:log.s[i-log.pre],X=88+j%p*c,Q=764+(j/p|0)*c,z=c-(c>8?4:1);g.fillStyle=id?colOf(id):'#5b5f86';g.fillRect(X,Q,z,z);if(id&&log.first[id]===i+1&&c>10){const e=Math.round(z*.3);g.fillStyle=I;g.fillRect(X+e,Q+e,z-2*e,z-2*e)}}
+ T(L('レジェンドレア初登場','First Legend Rare'),w*.28,976,32,'#b9bddb');T(f==null?L('記録なし','No record'):nth(f),w*.28,1048,64,'#ffe9a0');T(L('コンプリートまでの時間','Time to complete'),w*.72,976,32,'#b9bddb');T($('#thxTime').textContent,w*.72,1048,64,'#25e0ff');T($('#thxAvg').textContent,w/2,1130,32,'#fff');
+ T(L("NEO'S 2027 AIおみくじ","NEO'S 2027 AI FORTUNE CARDS"),w/2,1250,44,I);T('#'+DB.hashtag,w/2,1308,36,I);return new Promise(y=>k.toBlob(y,'image/png'))}
+async function savePng(make,name){try{const b=await make(),f=new File([b],name,{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')throw e});return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);toast(L('画像を保存しました','Image saved'))}catch(e){console.error(e);toast(L('保存できませんでした。もう一度お試しください','Could not save. Please try again'))}}
+$('#thxSave').onclick=()=>savePng(thxPoster,`neo2027-complete-${log.done?.n??log.n}.png`);
 $('#thxAgain').onclick=()=>{thx.close();start()};$('#bookThx').onclick=()=>{book.close();thanks()};
 for(const d of[book,setD,thx]){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});d.addEventListener('close',()=>wake(true))}
 
 /* ---------- 共有 ---------- */
-let tt;const toast=s=>{const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
-const tweet=(text,path)=>{const q=new URLSearchParams({text});if(/^https?:$/.test(location.protocol)&&!window.__ASSETS)q.set('url',location.origin+path);window.open('https://x.com/intent/post?'+q.toString().replaceAll('+','%20'),'_blank','noopener')};
+let tt;const toast=s=>{const e=$('#toast');(document.querySelector('dialog[open]')??body).append(e);e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
+const tweet=(text,path)=>window.open(postUrl(text,path),'_blank','noopener');
 $('#xBtn').onclick=()=>{const c=card;tweet(L(`2027年のAI運勢は【${c.r.fortune}】\n${c.rarity}「${c.title}」\n\n${c.messages[msg]}\n\n#${DB.hashtag}\n`,`My 2027 AI fortune: ${c.r.fortuneEn}\n${c.rarity} "${c.title}"\n\n${c.messagesEn[msg]}\n\n#${DB.hashtagEn}\n`),`/c/${c.id}`+L('','?lang=en'))};
 async function poster(){const c=card,im=await loadImg(c.id),w=1080,h=1350,k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d'),L=LOOK[c.r.rank],cx=w/2,cy=500;await document.fonts.ready;
  g.fillStyle=L.b;g.fillRect(0,0,w,h);g.fillStyle=L.a;for(let i=0;i<16;i++){g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,1500,i/16*TAU,(i+.5)/16*TAU);g.fill()}
@@ -288,14 +346,15 @@ async function poster(){const c=card,im=await loadImg(c.id),w=1080,h=1350,k=docu
  g.fillStyle='#070919';g.fillRect(0,1000,w,350);g.textAlign='center';g.fillStyle=L.css;g.font='88px Dot,sans-serif';g.fillText(tr(c.r,'fortune'),cx,1104);g.fillStyle='#fff';g.font='36px Dot,sans-serif';
  let lines=[''];for(const ch of L([...c.messages[msg]],c.messagesEn[msg].split(/(?<= )/))){if(g.measureText(lines.at(-1)+ch).width>940&&!'。、！'.includes(ch))lines.push('');lines[lines.length-1]+=ch}lines.forEach((l,i)=>g.fillText(l.trim(),cx,1172+i*50));
  g.fillStyle='#ffd21a';g.font='28px Dot,sans-serif';g.fillText("NEO'S 2027  AI FORTUNE CARDS",cx,1312);return new Promise(y=>k.toBlob(y,'image/png'))}
-$('#saveBtn').onclick=async()=>{try{const b=await poster(),name=`neo2027-${card.id}.png`,f=new File([b],name,{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')throw e});return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);toast(L('画像を保存しました','Image saved'))}catch(e){console.error(e);toast(L('保存できませんでした。もう一度お試しください','Could not save. Please try again'))}};
+$('#saveBtn').onclick=()=>savePng(poster,`neo2027-${card.id}.png`);
 
 /* ---------- 起動 ---------- */
 if(ok){try{initGL()}catch(e){console.error(e);ok=false}cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{initGL();const k=Object.keys(tex);tex={};k.forEach(loadTex);wake()})}
 if(!ok){body.classList.add('nogl');motion=false}
 if(cfg.gyro&&!window.DeviceOrientationEvent?.requestPermission)gyro(true);else if(cfg.gyro)addEventListener('pointerup',()=>gyro(true),{once:true});
-if(testId)window.__neo={step:(s,n=1/60)=>{for(let i=0;i<s/n-.001;i++)step(n);render()},get phase(){return phase},set tear(v){tear=v},tilt(x,y){ptr.x=x;ptr.y=y;ptr.on=true},poster};
+if(testId)window.__neo={fx:t=>{cancelAnimationFrame(fxR);fxDraw(t)},thxPoster,step:(s,n=1/60)=>{for(let i=0;i<s/n-.001;i++)step(n);render()},get phase(){return phase},set tear(v){tear=v},tilt(x,y){ptr.x=x;ptr.y=y;ptr.on=true},poster};
 tools();setLang(lang);resize();
 try{await Promise.all([loadTex('pack'),loadTex('back')])}catch(e){console.error(e);$('#hint').textContent=L('画像を読み込めませんでした。ページを再読み込みしてください','Images failed to load. Please reload the page')}
 start();
+if(testId==='complete'||testId==='thanks'){log.shown=true;thanks()}
 })();

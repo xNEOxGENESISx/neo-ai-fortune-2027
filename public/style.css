@@ -5,7 +5,7 @@ html,body{height:100%}
 body{overflow:hidden;background:#ffd21a;color:var(--ink);font:16px/1.6 Dot,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;display:flex;flex-direction:column;height:100dvh;user-select:none;-webkit-user-select:none}
 body.night{background:#070919;color:#fff}
 [hidden]{display:none!important}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
 h1{font:400 18px/1.05 Dot,sans-serif}
 h1 span{display:block;white-space:nowrap}h1 span+span{font-size:13px;margin-top:3px}
@@ -81,20 +81,47 @@ dialog::backdrop{background:#03040ccc}
 .links{display:flex;flex-wrap:wrap;gap:16px;margin:12px 4px}.links>*{flex:1 1 180px;margin:0;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
 .fine{font-size:13px;color:#b9bddb;margin-top:16px}
 #bookThx{display:block;margin:20px auto 4px}
-#thanks{width:min(520px,calc(100vw - 24px));text-align:center;background:var(--yel);color:var(--ink);padding:24px 20px;overflow-x:hidden}
-#thanks h2{font-size:40px;line-height:1.2;font-weight:400;margin:4px 0 16px}
-.comp{font-size:18px}
-#thxCards{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}#thxCards img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;animation:in .4s cubic-bezier(.2,1.3,.4,1) both}
-#thxCards :nth-child(2){animation-delay:.08s}#thxCards :nth-child(3){animation-delay:.16s}#thxCards :nth-child(4){animation-delay:.24s}#thxCards :nth-child(5){animation-delay:.32s}#thxCards :nth-child(n+6){animation-delay:.4s}
-.still #thxCards img{animation:none}
-.sig{font-size:20px;margin:10px 0 4px}
-#thanks .links{margin:16px 4px 0}#thanks .links>*{background:var(--ink);color:var(--yel);box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink)}
-#thanks .links .sub{background:none;box-shadow:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+#thanks{width:100vw;max-width:none;height:100dvh;max-height:none;text-align:center;background:var(--yel);color:var(--ink);padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));overflow-x:hidden;outline:0}
+#thanks[open]{display:grid;grid-template-columns:minmax(0,480px);justify-content:center;align-content:safe center}
+#thxFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#thxDemo{justify-self:center;background:#fff;padding:2px 12px;font-size:14px;margin-bottom:6px}
+#thanks h2{font-size:clamp(28px,8.4vw,40px);line-height:1.2;font-weight:400;margin:0 0 12px;white-space:nowrap}
+#thxCards{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#thxCards li{background:var(--ink);color:#fff;padding-bottom:4px;line-height:1.25}
+#thxCards img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;visibility:hidden}#thxCards .on img{visibility:visible;animation:stamp .34s cubic-bezier(.2,1.5,.4,1)}
+#thxCards b{display:block;font-weight:400;font-size:16px;color:var(--c)}#thxCards span{display:block;font-size:13px;visibility:hidden;white-space:nowrap}#thxCards .on span{visibility:visible}
+@keyframes stamp{from{transform:scale(1.5)}}
+.score{background:var(--ink);color:#fff;padding:8px 16px 14px;margin-bottom:14px}
+.hero{display:flex;align-items:baseline;justify-content:center;gap:10px;color:var(--yel);font-size:20px}.hero b{font-weight:400;font-size:76px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fin .hero b{animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+#thxLog{display:block;width:100%;height:54px;margin-top:4px}.key{font-size:13px;color:#b9bddb;text-align:left}
+.score dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.score dt{font-size:13px;color:#b9bddb;line-height:1.4}.score dd{font-size:26px;line-height:1.3;color:var(--cy)}.score div:first-child>dd{color:#ffe9a0}
+#thxAvg{margin-top:8px;font-size:15px}
+.score dd,#thxAvg{opacity:0}.fin .score dd,.fin #thxAvg{opacity:1;animation:in .36s cubic-bezier(.2,1.3,.4,1) both}.fin .score div+div dd{animation-delay:.15s}.fin #thxAvg{animation-delay:.3s}
+.still #thanks *{animation:none!important}
+.ty{font-size:24px;line-height:1.3}.sig{font-size:18px}
+#thanks .links{margin:14px 4px 0}#thanks .links>*{flex:1 1 130px;padding:8px 10px;background:var(--ink);color:var(--yel);box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink)}
+#thanks .post{display:flex;align-items:center;justify-content:center;margin:14px 4px 0;min-height:52px;font-size:20px;text-decoration:none;background:var(--ink);color:var(--yel);box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink)}
+#thanks .links .sub{background:none;box-shadow:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px}#thanks .links+.links{margin-top:8px}
 #thanks :focus-visible{outline-color:var(--ink)}
+@media(max-height:780px){.hero b{font-size:64px}#thxLog{height:38px}.ty{font-size:20px}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#thanks[open]{grid-template-columns:minmax(0,520px) minmax(0,480px);column-gap:48px;grid-auto-flow:row}#thanks h2,#thxDemo{grid-column:1/-1}#thanks h2{font-size:48px;margin-bottom:20px}.hero{font-size:26px}.hero b{font-size:120px}#thxLog{height:72px}.score{padding:12px 24px 20px}.score dd{font-size:32px}#thxCards{grid-column:1;grid-row:3/9;grid-template-columns:repeat(3,1fr);gap:12px;align-self:start;max-width:min(520px,62dvh);justify-self:end;width:100%}#thanks>:not(h2,#thxDemo,#thxCards){grid-column:2}}
+/* 引いた記録 */
+.rec{margin-top:10px;background:#070919cc;padding:6px 8px 8px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;color:#fff}
+.panel .rec p{text-shadow:none}.recN{line-height:1.05;text-align:center;font-size:13px;min-width:58px}.recN b{display:block;font-weight:400;font-size:28px;color:var(--yel)}
+.up .recN b{animation:pop .5s .3s cubic-bezier(.2,1.8,.4,1) backwards}
+#recF{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center;line-height:1.15}
+#recF li{background:#1b1f3d;color:#9da2c8;padding:4px 0}#recF b{display:block;font-weight:400;font-size:14px}#recF span{font-size:12px;white-space:nowrap}
+#recF .got{color:#fff}#recF .got b{color:var(--c)}#recF .new{background:var(--c);animation:stamp .4s .35s cubic-bezier(.2,1.6,.4,1) backwards}#recF .new b,#recF .new span{color:var(--ink)}
+#recLog{grid-column:1/-1;width:100%;height:24px;display:block}
+.still .rec *{animation:none}
+@media(max-height:700px){#recLog{height:12px}.rec{margin-top:6px;padding:4px 8px}.recN b{font-size:22px}}
+@media(max-height:460px){.rec{margin-top:2px}#recLog{display:none}}
 .share .by{font-size:14px}.share .by a{color:var(--cy)}
 /* 共有ページ */
 body.share{background:#070919;color:#fff;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;overflow:auto;user-select:auto}
 .share .card{min-height:0;flex:0 1 auto;max-height:58dvh;max-width:100%;aspect-ratio:2/3;object-fit:contain}
+.share .doneImg{width:min(720px,100%);height:auto;image-rendering:auto}
 .share .f{font-size:40px;line-height:1.2;color:var(--yel)}
 .share a.big{display:inline-block;margin-top:12px;padding:12px 32px;font-size:20px;text-decoration:none;background:var(--yel);color:var(--ink);box-shadow:0 -4px var(--yel),0 4px var(--yel),-4px 0 var(--yel),4px 0 var(--yel)}
 .panel p,header{--s:var(--ink);text-shadow:0 2px var(--s),2px 0 var(--s),-2px 0 var(--s),0 -2px var(--s)}
@@ -105,3 +132,5 @@ body:not(.night) header{text-shadow:none}.rar b{text-shadow:none}
 
 :lang(en) h2#rFortune{font-size:40px}:lang(en) #rMsg{text-wrap:balance}@media(max-height:700px){:lang(en) h2#rFortune{font-size:32px}}@media(min-aspect-ratio:1/1) and (min-height:701px){:lang(en) h2#rFortune{font-size:56px}}
 @media(max-width:350px){h1{position:absolute;opacity:0}header{justify-content:flex-end}}
+.share .f{text-wrap:balance;word-break:auto-phrase}@media(max-width:600px){.share .doneImg~.f{font-size:28px}}
+@media(min-width:900px) and (min-aspect-ratio:1/1) and (max-height:800px){#thanks h2{font-size:40px;margin-bottom:12px}.hero b{font-size:88px}#thxLog{height:44px}.score{padding:4px 24px 12px;margin-bottom:8px}.score dd{font-size:26px}#thxCards{max-width:56dvh}#thanks .post,#thanks .links{margin-top:10px}}

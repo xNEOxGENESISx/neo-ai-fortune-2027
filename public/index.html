@@ -38,6 +38,7 @@
       <p class="name"><span id="rTitle"></span><span id="rJa"></span></p>
       <p id="rMsg"></p>
       <p class="lucky"><span>ラッキーアイテム</span><b id="rLucky"></b></p>
+      <div id="rec" class="rec"><p class="recN"><b id="recN">0</b><span id="recU"></span></p><ol id="recF"></ol><canvas id="recLog" aria-hidden="true"></canvas></div>
       <div class="acts">
         <button id="againBtn" class="big" type="button">もう1回引く</button>
         <button id="xBtn" type="button">Xに投稿</button>
@@ -50,7 +51,7 @@
   <div class="bookHead"><h2 id="bookT">カード図鑑</h2><button id="bookClose" type="button" class="sub" data-close>閉じる</button></div>
   <p id="bookLead"></p>
   <ul id="grid"></ul>
-  <button id="bookThx" type="button" class="sub" hidden>コンプリートのお礼を見る</button>
+  <button id="bookThx" type="button" class="sub" hidden>コンプリートの記録を見る</button>
 </dialog>
 <dialog id="settings" aria-labelledby="setT">
   <div class="bookHead"><h2 id="setT">設定</h2><button type="button" class="sub" data-close>閉じる</button></div>
@@ -76,14 +77,23 @@
   <p class="fine">フォント: DotGothic16（SIL Open Font License）</p>
 </dialog>
 <dialog id="thanks" aria-labelledby="thxT">
-  <p class="comp">コンプリート！</p>
-  <h2 id="thxT">遊んでくれて<br>ありがとう！</h2>
-  <div id="thxCards"></div>
-  <p id="thxN"></p>
+  <canvas id="thxFx" aria-hidden="true"></canvas>
+  <p id="thxDemo" hidden>見本の記録です</p>
+  <h2 id="thxT"></h2>
+  <ol id="thxCards"></ol>
+  <div class="score">
+    <p class="hero"><b id="thxNum">0</b><span id="thxU"></span></p>
+    <canvas id="thxLog" aria-hidden="true"></canvas>
+    <p class="key">1マスが1回。色はレア度</p>
+    <dl><div><dt>レジェンドレア初登場</dt><dd id="thxLR"></dd></div><div><dt>コンプリートまでの時間</dt><dd id="thxTime"></dd></div></dl>
+    <p id="thxAvg"></p>
+  </div>
+  <p class="ty">遊んでくれてありがとう！</p>
   <p>2027年が、作るのが楽しい1年になりますように。</p>
   <p class="sig">xNEOxGENESISx</p>
-  <div class="links"><button id="thxX" type="button">Xで報告する</button><a href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">作者をフォロー</a></div>
-  <div class="links"><button id="thxAgain" type="button" class="sub">もっと引く</button><button type="button" class="sub" data-close>閉じる</button></div>
+  <a id="thxX" class="post" href="https://x.com/intent/post" target="_blank" rel="noopener">この記録をXに投稿</a>
+  <div class="links"><button id="thxSave" type="button">画像を保存</button><button id="thxAgain" type="button">もっと引く</button></div>
+  <div class="links"><a class="sub" href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">作者をフォロー</a><button type="button" class="sub" data-close>閉じる</button></div>
 </dialog>
 <p id="toast" role="status"></p>
 <script src="sound.js"></script>

@@ -34,6 +34,8 @@ const gliss=(from,n,t,gap,vol)=>{for(let i=0;i<n;i++)koto(note(from+i),t+i*gap*(
 const now=()=>ctx.currentTime+.012;let lastRip=-1;
 return{
  volume(v){out.gain.setTargetAtTime(v<=0?0:(v/100)**1.6*2.1,ctx.currentTime,.02)},
+ /* 花火: 遠くで開く低い音と火の粉だけ */
+ firework(i=0){const t=now();taiko(t,.3,54+i*5,.5);noise(t,.5,.07,'lowpass',[1400,600,300],.7,{send:.5});noise(t+.12,.5,.018,'highpass',[5200,6000,7000],.7,{send:.4})},
  tick(){clap(now(),.09,1180)},
  intro(){const t=now();noise(t,.42,.12,'bandpass',[500,1900,700],.7,{att:.1});suzu(t+.34,.075,7,.28);taiko(t+.36,.16,90,.16)},
  /* 箔が裂ける音。短い粒を重ね、進むほど明るくする */
