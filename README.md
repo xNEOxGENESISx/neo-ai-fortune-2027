@@ -14,6 +14,8 @@ Tear open a pack and draw your AI fortune for 2027. English: https://fortune.xne
 3. 引くたびに、回数・各レアが初めて出た回・履歴のマスが積み重なる
 4. 全6種類を集めると、そこまでの記録（回数、レジェンドレアが出た回、かかった時間）が出て、回数入りの画像付きでXに投稿できます
 
+PCでは、スペース・Enter・→ の1押しで「開ける → めくる → 次のパック」まで進みます。途中で押すと早送り、押し続けると連続で引きます（新しいカードかSSR以上が出ると止まります）。50回引くと、5連（ボタンか 5 キー）が使えるようになります。
+
 N 35%・R 28%・SR 18%・SSR 11%・UR 6%・LR 2%
 
 ## しくみ
@@ -35,9 +37,9 @@ npx wrangler pages dev public
 2. `public/og/` に `007.jpg`（1200×630）を置く
 3. `public/cards.json` に1件足す
 
-確率、運勢、文言（`En` が付く項目は英語）、ハッシュタグも `public/cards.json` で変えられます。`?test=006` を付けると必ずそのカードが出ます。`?test=complete` はコンプリート画面の確認用です（見本の記録で、保存されません）。
+確率、運勢、文言（`En` が付く項目は英語）、ハッシュタグも `public/cards.json` で変えられます。`?test=006` を付けると必ずそのカードが出ます。`?test=complete` はコンプリート画面の確認用です（見本の記録で、保存されません）。`?test=five` は5連の確認用です。
 
 ## クレジット
 企画・デザイン・制作: **xNEOxGENESISx** — [X](https://x.com/xNEOxGENESISx) / [GitHub](https://github.com/xNEOxGENESISx)
 
-フォント: [DotGothic16](https://fonts.google.com/specimen/DotGothic16)（SIL Open Font License 1.1）
+フォント: [DotGothic16](https://fonts.google.com/specimen/DotGothic16)、[Dela Gothic One](https://fonts.google.com/specimen/Dela+Gothic+One)（SIL Open Font License 1.1）
