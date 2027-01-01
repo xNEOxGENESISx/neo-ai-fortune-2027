@@ -6,6 +6,6 @@
 <meta property="og:title" content="__FORTUNE__ / __TITLE__｜__SITE__">
 <meta property="og:description" content="__DESC__">
 <meta property="og:image" content="__ORIGIN__/og/__ID__.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/style.css"></head>
+<link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/style.css?v=20270101b"></head>
 <body class="share"><img class="card" src="/img/__ID__.webp" width="1024" height="1536" alt="__TITLE__">
 <p class="f">__FORTUNE__</p><p>__LEAD__</p><a class="big" href="__HOME__">__CTA__</a><p class="by">__BY__ <a href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">xNEOxGENESISx</a></p></body></html>
