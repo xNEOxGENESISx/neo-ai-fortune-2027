@@ -56,7 +56,7 @@ export default {
       if (n < all) return Response.redirect(url.origin + '/', 302);
       if (d[1]) return new Response(await donePng(await (await asset(`/og/done-${lang}.bin?v=4`)).arrayBuffer(), n), { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' } });
       const lr = +url.searchParams.get('lr'), hasLr = Number.isInteger(lr) && lr > 0 && lr <= n;
-      const v = { ORIGIN: url.origin, N: String(n), LANG: lang, ...(en
+      const v = { ORIGIN: url.origin, N: String(n), LANG: lang, IQ: '?v=4' + (en ? '&lang=en' : ''), /* 画像のデザインを変えたら番号を上げる。保存された古い画像を出さないため */ ...(en
         ? { HEAD: `All ${all} cards in ${n} draws!`, SITE: "NEO'S 2027 AI Fortune Cards", DESC: 'Tear open a pack and draw your AI fortune for 2027.', LEAD: hasLr ? `Legend Rare appeared on draw #${lr}.` : 'How many draws will you need?', CTA: 'Try it yourself', HOME: '/?lang=en', BY: 'Made by', Q: '?lang=en' }
         : { HEAD: `${n}回で全${all}種類コンプリート！`, SITE: "NEO'S 2027 AIおみくじ", DESC: 'パックを破って、2027年のAI運勢を引こう。', LEAD: hasLr ? `レジェンドレアは${lr}回目に登場しました` : 'あなたは何回でそろう？', CTA: '自分も引いてみる', HOME: '/', BY: '制作:', Q: '' }) };
       return html((await (await asset('/done.txt')).text()).replace(/__([A-Z]+)__/g, (_, k) => esc(v[k] ?? '')));
