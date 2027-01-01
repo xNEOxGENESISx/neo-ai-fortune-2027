@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEO'S 2027 AIおみくじ</title>
+<meta name="description" content="パックを破って、2027年のAI運勢を引こう。">
+<meta name="theme-color" content="#ffd21a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NEO'S 2027 AIおみくじ">
+<meta property="og:description" content="パックを破って、2027年のAI運勢を引こう。">
+<meta property="og:image" content="__ORIGIN__/og/top.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="font/dotgothic16.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="intro">
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <h1><span>NEO'S 2027</span><span>AI FORTUNE CARDS</span></h1>
+  <div class="tools">
+    <button id="bookBtn" type="button">図鑑 <b id="bookN">0/6</b></button>
+    <button id="setBtn" type="button">設定</button>
+  </div>
+</header>
+<main>
+  <section id="play">
+    <div id="slotPlay" class="slot"></div>
+    <div class="bar"><p id="hint"></p><button id="mainBtn" class="big" type="button"></button></div>
+  </section>
+  <section id="result" aria-live="polite" hidden>
+    <div id="slotResult" class="slot"></div>
+    <div class="panel">
+      <p class="rar"><b id="rRar"></b><span id="rRarName"></span></p>
+      <h2 id="rFortune"></h2>
+      <p class="name"><span id="rTitle"></span><span id="rJa"></span></p>
+      <p id="rMsg"></p>
+      <p class="lucky"><span>ラッキーアイテム</span><b id="rLucky"></b></p>
+      <div class="acts">
+        <button id="againBtn" class="big" type="button">もう1回引く</button>
+        <button id="xBtn" type="button">Xに投稿</button>
+        <button id="saveBtn" type="button">画像を保存</button>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="book" aria-labelledby="bookT">
+  <div class="bookHead"><h2 id="bookT">カード図鑑</h2><button id="bookClose" type="button" class="sub" data-close>閉じる</button></div>
+  <p id="bookLead"></p>
+  <ul id="grid"></ul>
+  <button id="bookThx" type="button" class="sub" hidden>コンプリートのお礼を見る</button>
+</dialog>
+<dialog id="settings" aria-labelledby="setT">
+  <div class="bookHead"><h2 id="setT">設定</h2><button type="button" class="sub" data-close>閉じる</button></div>
+  <h3>操作</h3>
+  <fieldset class="row"><legend>パックの開け方</legend><div class="seg"><label><input type="radio" name="tearBy" value="swipe"><span>なぞる</span></label><label><input type="radio" name="tearBy" value="tap"><span>タップ</span></label></div></fieldset>
+  <div class="row"><span id="l-autoFlip">カードを自動でめくる</span><button type="button" role="switch" data-sw="autoFlip" aria-checked="false" aria-labelledby="l-autoFlip"></button></div>
+  <div class="row"><span id="l-gyro">スマホの傾きで光らせる</span><button type="button" role="switch" data-sw="gyro" aria-checked="false" aria-labelledby="l-gyro"></button></div>
+  <div class="row"><span id="l-vib">振動<small>対応する端末のみ</small></span><button type="button" role="switch" data-sw="vib" aria-checked="false" aria-labelledby="l-vib"></button></div>
+
+  <h3>音</h3>
+  <div class="row"><span id="l-sound">効果音</span><button type="button" role="switch" data-sw="sound" aria-checked="false" aria-labelledby="l-sound"></button></div>
+  <div class="row"><label for="vol">音量</label><input id="vol" type="range" min="10" max="100" step="10"></div>
+  <h3>表示</h3>
+  <div class="row"><span id="l-quick">演出を短くする<small>続けて引くときに</small></span><button type="button" role="switch" data-sw="quick" aria-checked="false" aria-labelledby="l-quick"></button></div>
+  <div class="row"><span id="l-motion">動き</span><button type="button" role="switch" data-sw="motion" aria-checked="false" aria-labelledby="l-motion"></button></div>
+  <fieldset class="row"><legend>画質</legend><div class="seg"><label><input type="radio" name="quality" value="auto"><span>自動</span></label><label><input type="radio" name="quality" value="high"><span>きれい</span></label><label><input type="radio" name="quality" value="low"><span>軽い</span></label></div></fieldset>
+
+  <h3>データ</h3>
+  <div class="row"><span>集めたカード</span><button id="wipe" type="button" class="sub">図鑑をリセット</button></div>
+  <h3>クレジット</h3>
+  <div class="credit"><img src="img/icon.png" width="64" height="64" alt=""><p>企画・デザイン・制作<b>xNEOxGENESISx</b></p></div>
+  <div class="links"><a href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">X（Twitter）をフォロー</a><a href="https://github.com/xNEOxGENESISx" target="_blank" rel="noopener">GitHubを見る</a><a href="https://github.com/xNEOxGENESISx/neo-ai-fortune-2027" target="_blank" rel="noopener">このサイトのコード</a></div>
+  <p class="fine">フォント: DotGothic16（SIL Open Font License）</p>
+</dialog>
+<dialog id="thanks" aria-labelledby="thxT">
+  <p class="comp">コンプリート！</p>
+  <h2 id="thxT">遊んでくれて<br>ありがとう！</h2>
+  <div id="thxCards"></div>
+  <p id="thxN"></p>
+  <p>2027年が、作るのが楽しい1年になりますように。</p>
+  <p class="sig">xNEOxGENESISx</p>
+  <div class="links"><button id="thxX" type="button">Xで報告する</button><a href="https://x.com/xNEOxGENESISx" target="_blank" rel="noopener">作者をフォロー</a></div>
+  <div class="links"><button id="thxAgain" type="button" class="sub">もっと引く</button><button type="button" class="sub" data-close>閉じる</button></div>
+</dialog>
+<p id="toast" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
