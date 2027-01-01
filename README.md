@@ -1,6 +1,8 @@
 # NEO'S 2027 — AI FORTUNE CARDS
 
-パックを破って、2027年のAI運勢を引くおみくじサイトです。
+パックを破って、2027年のAI運勢を引くおみくじサイトです。日本語と英語に対応しています。
+
+Tear open a pack and draw your AI fortune for 2027. English: https://neo-ai-fortune-2027.pages.dev/?lang=en
 
 **遊ぶ → https://neo-ai-fortune-2027.pages.dev/**
 
@@ -17,7 +19,7 @@ N 35%・R 28%・SR 18%・SSR 11%・UR 6%・LR 2%
 - ライブラリなし。WebGL2のシェーダーを直接書いています
 - 背景は「1ドット=1ピクセル」の小さな画面に描いてから拡大。見た目はそのままで、描画を軽くしています
 - ホロの光り方はレア度ごとに別の計算です
-- 効果音は音声ファイルを使わず、その場で合成しています
+- 効果音は音声ファイルを使わず、`sound.js` でその場で合成しています（琴・太鼓・鈴・拍子木・箔の音）
 - さわらないまま14秒たつと、描画を止めます
 - 集めたカードは、そのブラウザの中だけに保存されます
 
@@ -32,7 +34,7 @@ npx wrangler pages dev public
 2. `public/og/` に `007.jpg`（1200×630）を置く
 3. `public/cards.json` に1件足す
 
-確率、運勢、文言、ハッシュタグも `public/cards.json` で変えられます。`?test=006` を付けると必ずそのカードが出ます。`?test=thanks` はコンプリート画面の確認用です。
+確率、運勢、文言（`En` が付く項目は英語）、ハッシュタグも `public/cards.json` で変えられます。`?test=006` を付けると必ずそのカードが出ます。`?test=thanks` はコンプリート画面の確認用です。
 
 ## クレジット
 企画・デザイン・制作: **xNEOxGENESISx** — [X](https://x.com/xNEOxGENESISx) / [GitHub](https://github.com/xNEOxGENESISx)
